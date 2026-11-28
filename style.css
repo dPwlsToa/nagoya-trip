@@ -137,6 +137,7 @@ h2 { font-size: 1.3rem; border-left: 5px solid var(--text); padding-left: 10px; 
 .summary .good { background: var(--good); }
 .summary .bad { background: var(--bad); }
 .summary .pros td, .summary .cons td { text-align: left; font-size: 0.92rem; }
+.rail-table thead th { background: #5b5248; }
 .won { display: block; color: var(--muted); font-size: 0.8rem; }
 
 .note, .hint { color: var(--muted); font-size: 0.9rem; }
