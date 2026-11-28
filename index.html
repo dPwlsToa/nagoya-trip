@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>나고야 가족여행 비교</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>나고야 가족여행, 어떤 계획으로 갈까요?</h1>
+    <p class="sub">4박 5일 · 나·엄마·아빠는 1일차, 오빠는 2일차 10시에 중부공항 도착 · 5일차 14시 중부공항 출발</p>
+    <ul class="rules">
+      <li>숙소에서는 매일 10시에 나와요</li>
+      <li>숙소는 최대 1번만 옮겨요</li>
+      <li>4일차 숙소는 나고야역 근처예요</li>
+      <li>부모님과 함께 가니 여유롭게 다녀요</li>
+    </ul>
+    <div class="legend">
+      <div><span class="tag p1">1안</span> 게로 2박 + 나고야 2박 · 오빠는 게로에서 합류</div>
+      <div><span class="tag p2">2안</span> 게로 2박 + 나고야 2박 · 오빠는 다카야마에서 합류</div>
+      <div><span class="tag p3">3안</span> 게로 3박 + 나고야 1박</div>
+      <div><span class="tag p4">4안</span> 나고야 4박 · 게로·다카야마는 당일치기</div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== 지도 ===== -->
+    <section>
+      <h2>한눈에 보는 지도</h2>
+      <div class="map-wrap">
+        <svg class="map" viewBox="0 0 520 540" role="img" aria-label="중부공항, 나고야역, 게로역, 다카야마역의 위치와 이동 시간">
+          <!-- 바다(이세만) -->
+          <path class="sea" d="M0 400 C60 390 90 420 120 440 C140 455 150 480 160 540 L0 540 Z"/>
+          <text class="sea-name" x="22" y="500">이세만</text>
+
+          <!-- 철도: 나고야 → 기후 → 게로 → 다카야마 -->
+          <path class="rail" d="M164 380 C130 340 100 310 112 292 C130 270 200 285 228 270 C270 245 300 200 330 160 L330 48"/>
+          <!-- 뮤스카이: 중부공항 → 나고야 -->
+          <path class="rail mu" d="M132 480 C140 440 160 410 164 380"/>
+
+          <!-- 이동 시간 표시 -->
+          <rect class="pill" x="168" y="414" width="128" height="40" rx="10"/>
+          <text class="time" x="180" y="432">약 30분</text>
+          <text class="via" x="180" y="447">메이테쓰 뮤스카이</text>
+
+          <rect class="pill" x="300" y="236" width="160" height="40" rx="10"/>
+          <text class="time" x="312" y="254">약 1시간 40분</text>
+          <text class="via" x="312" y="269">JR 특급 히다</text>
+
+          <rect class="pill" x="346" y="84" width="128" height="40" rx="10"/>
+          <text class="time" x="358" y="102">약 45분</text>
+          <text class="via" x="358" y="117">JR 특급 히다</text>
+
+          <!-- 역 -->
+          <circle class="stop" cx="330" cy="48" r="10"/>
+          <text class="name" x="206" y="40">다카야마역</text>
+          <text class="desc" x="206" y="58">옛 거리·아침시장</text>
+
+          <circle class="stop" cx="330" cy="160" r="10"/>
+          <text class="name" x="230" y="156">게로역</text>
+          <text class="desc" x="216" y="174">온천 료칸</text>
+
+          <circle class="stop" cx="164" cy="380" r="10"/>
+          <text class="name" x="182" y="370">나고야역</text>
+          <text class="desc" x="182" y="388">4일차 숙소</text>
+
+          <circle class="stop" cx="132" cy="480" r="10"/>
+          <text class="name" x="150" y="500">중부공항</text>
+          <text class="desc" x="150" y="518">도착·출발</text>
+        </svg>
+      </div>
+      <p class="map-note">나고야역에서 다카야마역까지는 갈아타지 않고 한 번에 가요(약 2시간 25분). 게로역은 그 중간에 있어요. 위치는 실제 지도를 단순하게 줄인 모습이에요.</p>
+    </section>
+
+    <!-- ===== 여행 달력 ===== -->
+    <section>
+      <h2>여행 달력</h2>
+      <div class="cal-legend">
+        <span><span class="sw onsen"></span>♨ 게로 온천 료칸에서 자요</span>
+        <span><span class="sw hotel"></span>🏨 나고야 호텔에서 자요</span>
+        <span>👋 오빠 합류</span>
+        <span>🚆 그날 기차 타는 시간</span>
+      </div>
+
+      <div class="cal-head">
+        <div></div><div>1일차</div><div>2일차</div><div>3일차</div><div>4일차</div>
+      </div>
+
+      <!-- 1안 -->
+      <div class="cal-row">
+        <div class="cal-plan tag p1">1안</div>
+        <div class="cal-day onsen"><div class="cal-dayname">1일차</div><div class="cal-go">나고야역 → 게로</div><div class="cal-train">🚆 약 2시간 30분</div></div>
+        <div class="cal-day onsen"><div class="cal-dayname">2일차</div><div class="cal-go">다카야마 잠깐 → 게로 온천마을</div><div class="cal-train">🚆 약 1시간 30분</div><span class="cal-bro">👋 게로역 13:28</span></div>
+        <div class="cal-day hotel"><div class="cal-dayname">3일차</div><div class="cal-go">나고야로 · 아쓰타신궁 · 오스상점가</div><div class="cal-train">🚆 약 2시간</div></div>
+        <div class="cal-day hotel"><div class="cal-dayname">4일차</div><div class="cal-go">이누야마성 · 돈키호테</div><div class="cal-train">🚆 약 1시간</div></div>
+        <div class="cal-stay onsen stay-2">♨ 게로 2박</div>
+        <div class="cal-stay hotel stay-2">🏨 나고야 2박</div>
+      </div>
+
+      <!-- 2안 -->
+      <div class="cal-row">
+        <div class="cal-plan tag p2">2안</div>
+        <div class="cal-day onsen"><div class="cal-dayname">1일차</div><div class="cal-go">나고야역 → 게로</div><div class="cal-train">🚆 약 2시간 30분</div></div>
+        <div class="cal-day onsen"><div class="cal-dayname">2일차</div><div class="cal-go">다카야마 하루 구경</div><div class="cal-train">🚆 약 1시간 30분</div><span class="cal-bro">👋 다카야마역 14:14</span></div>
+        <div class="cal-day hotel"><div class="cal-dayname">3일차</div><div class="cal-go">나고야로 · 아쓰타신궁 · 오스상점가</div><div class="cal-train">🚆 약 2시간</div></div>
+        <div class="cal-day hotel"><div class="cal-dayname">4일차</div><div class="cal-go">이누야마성 · 돈키호테</div><div class="cal-train">🚆 약 1시간</div></div>
+        <div class="cal-stay onsen stay-2">♨ 게로 2박</div>
+        <div class="cal-stay hotel stay-2">🏨 나고야 2박</div>
+      </div>
+
+      <!-- 3안 -->
+      <div class="cal-row">
+        <div class="cal-plan tag p3">3안</div>
+        <div class="cal-day onsen"><div class="cal-dayname">1일차</div><div class="cal-go">나고야역 → 게로</div><div class="cal-train">🚆 약 2시간 30분</div></div>
+        <div class="cal-day onsen"><div class="cal-dayname">2일차</div><div class="cal-go">게로 온천마을에서 쉬기</div><div class="cal-train">🚆 없음</div><span class="cal-bro">👋 게로역 13:28</span></div>
+        <div class="cal-day onsen"><div class="cal-dayname">3일차</div><div class="cal-go">다카야마 4명 함께</div><div class="cal-train">🚆 약 1시간 30분</div></div>
+        <div class="cal-day hotel"><div class="cal-dayname">4일차</div><div class="cal-go">나고야로 · 오스상점가 · 돈키호테</div><div class="cal-train">🚆 약 2시간</div></div>
+        <div class="cal-stay onsen stay-3">♨ 게로 3박</div>
+        <div class="cal-stay hotel stay-1">🏨 나고야 1박</div>
+      </div>
+
+      <!-- 4안 -->
+      <div class="cal-row">
+        <div class="cal-plan tag p4">4안</div>
+        <div class="cal-day hotel"><div class="cal-dayname">1일차</div><div class="cal-go">나고야역 근처 구경</div><div class="cal-train">🚆 약 30분</div></div>
+        <div class="cal-day hotel"><div class="cal-dayname">2일차</div><div class="cal-go">아쓰타신궁 · 오스상점가</div><div class="cal-train">🚆 약 20분</div><span class="cal-bro">👋 나고야역 11:30</span></div>
+        <div class="cal-day hotel"><div class="cal-dayname">3일차</div><div class="cal-go">다카야마 당일치기</div><div class="cal-train hard">🚆 약 5시간 (힘든 날)</div></div>
+        <div class="cal-day hotel"><div class="cal-dayname">4일차</div><div class="cal-go">이누야마성 · 돈키호테</div><div class="cal-train">🚆 약 1시간</div></div>
+        <div class="cal-stay hotel stay-4">🏨 나고야 4박</div>
+      </div>
+    </section>
+
+    <!-- ===== 한눈에 비교 ===== -->
+    <section>
+      <h2>한눈에 비교</h2>
+      <div class="table-wrap">
+        <table class="summary">
+          <thead>
+            <tr>
+              <th></th>
+              <th class="p1">1안</th>
+              <th class="p2">2안</th>
+              <th class="p3">3안</th>
+              <th class="p4">4안</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th>숙소</th>
+              <td>게로 2박 → 나고야 2박</td>
+              <td>게로 2박 → 나고야 2박</td>
+              <td>게로 3박 → 나고야 1박</td>
+              <td>나고야 4박</td>
+            </tr>
+            <tr>
+              <th>캐리어 옮기기</th>
+              <td>1번</td>
+              <td>1번</td>
+              <td>1번</td>
+              <td class="good">없음</td>
+            </tr>
+            <tr>
+              <th>숙박비<small>(예상치, 4박 합계)</small></th>
+              <td><span data-yen="200000">약 200,000엔</span></td>
+              <td><span data-yen="200000">약 200,000엔</span></td>
+              <td class="bad"><span data-yen="250000">약 250,000엔</span></td>
+              <td class="good"><span data-yen="114000">약 114,000엔</span></td>
+            </tr>
+            <tr>
+              <th>교통비<small>(4명 합계, 기차·공항철도)</small></th>
+              <td><span data-yen="68960">약 69,000엔</span></td>
+              <td><span data-yen="72880">약 73,000엔</span></td>
+              <td><span data-yen="68880">약 69,000엔</span></td>
+              <td><span data-yen="65600">약 66,000엔</span></td>
+            </tr>
+            <tr>
+              <th>기차 타는 시간<small>(부모님 기준, 5일 합계)</small></th>
+              <td>약 7시간</td>
+              <td>약 7시간</td>
+              <td class="good">약 6시간</td>
+              <td>약 7시간<br><small>(3일차 하루에만 5시간)</small></td>
+            </tr>
+            <tr>
+              <th>오빠의 2일차 이동<small>(공항 도착부터 합류까지)</small></th>
+              <td>약 3시간 30분<br><small>게로역 13:28 합류</small></td>
+              <td class="bad">약 4시간 15분<br><small>다카야마역 14:14 합류</small></td>
+              <td>약 3시간 30분<br><small>게로역 13:28 합류</small></td>
+              <td class="good">약 1시간 30분<br><small>나고야역 11:30쯤 합류</small></td>
+            </tr>
+            <tr>
+              <th>다카야마에 있는 시간</th>
+              <td class="bad">3명만 약 1시간 40분<br><small>오빠는 못 가요</small></td>
+              <td>3명 약 5시간 30분<br><small>오빠는 약 2시간 20분</small></td>
+              <td class="good">4명 함께 약 4시간 30분</td>
+              <td>4명 함께 약 3시간 20분</td>
+            </tr>
+            <tr>
+              <th>온천 료칸</th>
+              <td>2박</td>
+              <td>2박</td>
+              <td class="good">3박</td>
+              <td class="bad">없음<br><small>(게로 당일 온천은 가능)</small></td>
+            </tr>
+            <tr class="pros">
+              <th>좋은 점</th>
+              <td>오빠 이동이 비교적 짧고, 게로에서 4명이 오후를 함께 보내요</td>
+              <td>오빠도 다카야마를 볼 수 있어요. 3명은 다카야마를 충분히 즐겨요</td>
+              <td>4명이 함께 다카야마를 여유 있게 봐요. 2일차 3명은 푹 쉬어요</td>
+              <td>짐 걱정이 없고 숙박비가 가장 싸요. 오빠 합류가 가장 쉬워요</td>
+            </tr>
+            <tr class="cons">
+              <th>걱정되는 점</th>
+              <td>다카야마가 너무 짧아 바빠요. 오빠는 다카야마를 못 봐요</td>
+              <td>오빠가 혼자 4시간 넘게 이동해요. 3명은 다카야마에 오래 있어요</td>
+              <td>숙박비가 가장 비싸요. 나고야 일정이 줄어 이누야마를 못 가요</td>
+              <td>료칸에서 자는 경험이 없어요. 다카야마 가는 날은 기차만 5시간이에요</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">숙박비 예상치: 게로 온천 료칸(저녁·아침 포함) 1인 1박 약 20,000엔, 나고야역 근처 호텔(2인실 2개) 4명 1박 약 30,000엔으로 계산했어요. 1일차에는 3명만 묵어요. 게로 료칸은 저녁·아침 식사가 포함되어 있어서 식비가 그만큼 줄어요.</p>
+    </section>
+
+    <!-- ===== 날짜별 비교 ===== -->
+    <section>
+      <h2>날짜별 일정</h2>
+      <p class="hint">내용이 같은 날은 칸을 합쳤어요. <span class="diff-mark">안마다 다른 날</span>은 이렇게 표시했어요.</p>
+
+      <div class="plan-head">
+        <div></div>
+        <div class="tag p1">1안</div>
+        <div class="tag p2">2안</div>
+        <div class="tag p3">3안</div>
+        <div class="tag p4">4안</div>
+      </div>
+
+      <!-- 1일차 -->
+      <div class="day">
+        <div class="day-label">1일차<small>3명 도착</small></div>
+        <div class="cell span-3">
+          <div class="cell-tag">1안 · 2안 · 3안 같음</div>
+          <ul class="tt">
+            <li><time>11:00</time><div>중부공항 도착, 입국 수속</div></li>
+            <li><time>12:20</time><div>뮤스카이 타고 나고야역으로<span class="move">🚆 28분 · 1인 1,430엔</span></div></li>
+            <li><time>13:00</time><div>나고야역 코인로커에 캐리어를 맡기고 점심(히쓰마부시나 미소카쓰)</div></li>
+            <li><time>14:30</time><div>나고야역 근처 가볍게 구경</div></li>
+            <li><time>16:03</time><div>특급 히다 15호 타고 게로로<span class="move">🚆 1시간 56분 · 1인 4,700엔(지정석)</span></div></li>
+            <li><time>18:00</time><div>게로 온천 료칸 체크인, 저녁 식사와 온천</div></li>
+          </ul>
+          <p class="tip">조금 더 여유롭게 가려면 14:48 히다 13호를 타요. 16:29에 게로에 도착해요.</p>
+        </div>
+        <div class="cell o4" data-plan="4안">
+          <ul class="tt">
+            <li><time>11:00</time><div>중부공항 도착, 입국 수속</div></li>
+            <li><time>12:20</time><div>뮤스카이 타고 나고야역으로<span class="move">🚆 28분 · 1인 1,430엔</span></div></li>
+            <li><time>13:00</time><div>호텔에 캐리어를 맡기고 점심</div></li>
+            <li><time>15:00</time><div>체크인하고 쉬기</div></li>
+            <li><time>16:30</time><div>나고야역 근처 구경</div></li>
+            <li><time>18:30</time><div>요코초에서 저녁</div></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 2일차 -->
+      <div class="day diff">
+        <div class="day-label">2일차<small>오빠 합류</small></div>
+        <div class="cell o1" data-plan="1안">
+          <ul class="tt">
+            <li><time>10:15</time><div>3명: 특급 히다 3호 타고 다카야마로<span class="move">🚆 43분 · 1인 약 2,480엔</span></div></li>
+            <li><time>11:00</time><div>3명: 다카야마 옛 거리(산마치) 구경</div></li>
+            <li><time>12:35</time><div>3명: 특급 히다 10호 타고 게로로<span class="move">🚆 46분 · 1인 약 2,480엔</span></div></li>
+            <li class="bro"><time>10:00</time><div>오빠: 공항 도착 → 10:50 뮤스카이 → 11:43 히다 9호<span class="move">🚆 약 3시간 30분 · 6,130엔</span></div></li>
+            <li class="meet"><time>13:28</time><div>게로역에서 4명 합류, 함께 점심</div></li>
+            <li><time>14:30</time><div>게로 온천마을 산책(갓쇼무라·족욕)</div></li>
+            <li><time>16:00</time><div>료칸으로 돌아가 쉬기</div></li>
+          </ul>
+          <p class="warn">다카야마에 1시간 40분 정도만 있어서 바빠요.</p>
+        </div>
+        <div class="cell o2" data-plan="2안">
+          <ul class="tt">
+            <li><time>10:15</time><div>3명: 특급 히다 3호 타고 다카야마로<span class="move">🚆 43분 · 1인 약 2,480엔</span></div></li>
+            <li><time>11:00</time><div>3명: 미야가와 아침시장 → 다카야마 진야</div></li>
+            <li><time>12:40</time><div>3명: 히다규 점심, 카페에서 쉬기</div></li>
+            <li class="bro"><time>10:00</time><div>오빠: 공항 도착 → 10:50 뮤스카이 → 11:43 히다 9호<span class="move">🚆 약 4시간 15분 · 7,570엔</span></div></li>
+            <li class="meet"><time>14:14</time><div>다카야마역에서 4명 합류</div></li>
+            <li><time>14:30</time><div>4명: 산마치 옛 거리, 사케 양조장 시음, 히다규 초밥 맛보기</div></li>
+            <li><time>16:33</time><div>특급 히다 18호 타고 게로로<span class="move">🚆 49분 · 1인 약 2,480엔</span></div></li>
+            <li><time>17:30</time><div>료칸 도착, 저녁 식사</div></li>
+          </ul>
+          <p class="tip">산마치 옛 거리는 오빠와 함께 보려고 남겨 둬요. 시간이 남으면 히다 민속촌(버스 10분)도 좋아요.</p>
+          <p class="warn">오빠가 혼자 4시간 넘게 이동해요.</p>
+        </div>
+        <div class="cell o3" data-plan="3안">
+          <ul class="tt">
+            <li><time>10:00</time><div>3명: 게로 온천마을 천천히 산책(갓쇼무라·족욕·온센지)</div></li>
+            <li><time>12:00</time><div>3명: 게로에서 점심</div></li>
+            <li class="bro"><time>10:00</time><div>오빠: 공항 도착 → 10:50 뮤스카이 → 11:43 히다 9호<span class="move">🚆 약 3시간 30분 · 6,130엔</span></div></li>
+            <li class="meet"><time>13:28</time><div>게로역에서 4명 합류</div></li>
+            <li><time>14:00</time><div>함께 게로 구경, 일찍 료칸에 들어가 온천</div></li>
+          </ul>
+          <p class="tip">다카야마는 다음 날 4명이 함께 가요.</p>
+        </div>
+        <div class="cell o4" data-plan="4안">
+          <ul class="tt">
+            <li><time>10:00</time><div>3명: 아쓰타신궁 구경<span class="move">🚆 약 10분 · 1인 약 250엔</span></div></li>
+            <li class="bro"><time>10:00</time><div>오빠: 공항 도착 → 10:50 뮤스카이<span class="move">🚆 28분 · 1,430엔</span></div></li>
+            <li class="meet"><time>11:30</time><div>나고야역에서 4명 합류, 점심</div></li>
+            <li><time>14:00</time><div>오스상점가 구경<span class="move">🚇 약 10분 · 1인 약 250엔</span></div></li>
+            <li><time>17:00</time><div>호텔에서 쉬기, 저녁</div></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 3일차 -->
+      <div class="day diff">
+        <div class="day-label">3일차</div>
+        <div class="cell span-2">
+          <div class="cell-tag">1안 · 2안 같음</div>
+          <ul class="tt">
+            <li><time>10:27</time><div>특급 히다 6호 타고 나고야로<span class="move">🚆 1시간 37분 · 1인 4,700엔</span></div></li>
+            <li><time>12:10</time><div>나고야 호텔에 캐리어를 맡기고 점심</div></li>
+            <li><time>14:00</time><div>아쓰타신궁<span class="move">🚆 약 10분 · 1인 약 250엔</span></div></li>
+            <li><time>15:30</time><div>오스상점가<span class="move">🚇 약 15분 · 1인 약 250엔</span></div></li>
+            <li><time>17:30</time><div>호텔 체크인</div></li>
+            <li><time>18:30</time><div>요코초에서 저녁</div></li>
+          </ul>
+          <div class="bag">
+            <b>캐리어는 어떻게 할까요?</b>
+            <ul>
+              <li><b>호텔에 맡기기(추천):</b> 무료. 대부분의 호텔은 체크인 전에도 짐을 맡아 줘요. 숙소를 나고야역 근처로 잡으면 가장 편해요.</li>
+              <li><b>코인로커:</b> 대형 1개 하루 약 800~900엔. 큰 칸은 금방 차요.</li>
+              <li><b>배송 서비스:</b> 게로에서 나고야 호텔로 당일 배송하는 요금은 찾지 못했어요. 료칸 프런트에 미리 물어봐야 해요.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="cell o3" data-plan="3안">
+          <ul class="tt">
+            <li><time>10:15</time><div>4명: 특급 히다 3호 타고 다카야마로<span class="move">🚆 43분 · 1인 약 2,480엔</span></div></li>
+            <li><time>11:00</time><div>미야가와 아침시장, 옛 거리 구경</div></li>
+            <li><time>12:30</time><div>히다규 점심</div></li>
+            <li><time>14:00</time><div>다카야마 진야, 카페에서 쉬기</div></li>
+            <li><time>15:34</time><div>특급 히다 16호 타고 게로로<span class="move">🚆 44분 · 1인 약 2,480엔</span></div></li>
+            <li><time>16:30</time><div>료칸에서 온천과 저녁</div></li>
+          </ul>
+        </div>
+        <div class="cell o4" data-plan="4안">
+          <ul class="tt">
+            <li><time>10:48</time><div>4명: 특급 히다 7호 타고 다카야마로<span class="move">🚆 2시간 24분 · 1인 6,140엔</span></div></li>
+            <li><time>13:12</time><div>다카야마 도착, 히다규 점심</div></li>
+            <li><time>14:00</time><div>옛 거리(산마치) 구경</div></li>
+            <li><time>16:33</time><div>특급 히다 18호 타고 나고야로<span class="move">🚆 2시간 33분 · 1인 6,140엔</span></div></li>
+            <li><time>19:06</time><div>나고야역 도착, 저녁</div></li>
+          </ul>
+          <p class="tip">게로 당일치기로 바꿀 수도 있어요. 10:48에 출발해서 12:29에 게로에 도착하고, 당일 온천을 즐긴 뒤 16:18에 출발하면 18:06에 나고야에 도착해요. 편도 1인 4,700엔이에요.</p>
+        </div>
+      </div>
+
+      <!-- 4일차 -->
+      <div class="day diff">
+        <div class="day-label">4일차<small>나고야 숙박</small></div>
+        <div class="cell span-2">
+          <div class="cell-tag">1안 · 2안 같음</div>
+          <ul class="tt">
+            <li><time>10:00</time><div>메이테쓰 타고 이누야마로<span class="move">🚆 약 27분 · 1인 630엔</span></div></li>
+            <li><time>11:00</time><div>이누야마성, 성 아래 옛 거리 구경과 점심</div></li>
+            <li><time>15:00</time><div>나고야로 돌아오기<span class="move">🚆 약 27분 · 1인 630엔</span></div></li>
+            <li><time>16:00</time><div>돈키호테에서 쇼핑</div></li>
+            <li><time>18:30</time><div>저녁</div></li>
+          </ul>
+        </div>
+        <div class="cell o3" data-plan="3안">
+          <ul class="tt">
+            <li><time>10:27</time><div>특급 히다 6호 타고 나고야로<span class="move">🚆 1시간 37분 · 1인 4,700엔</span></div></li>
+            <li><time>12:10</time><div>호텔에 캐리어를 맡기고 점심</div></li>
+            <li><time>14:00</time><div>오스상점가<span class="move">🚇 약 10분 · 1인 약 250엔</span></div></li>
+            <li><time>16:00</time><div>돈키호테에서 쇼핑, 호텔 체크인</div></li>
+            <li><time>18:30</time><div>요코초에서 저녁</div></li>
+          </ul>
+          <p class="warn">이누야마는 빠져요. 아쓰타신궁은 힘이 남으면 들러요.</p>
+        </div>
+        <div class="cell o4" data-plan="4안">
+          <ul class="tt">
+            <li><time>10:00</time><div>메이테쓰 타고 이누야마로<span class="move">🚆 약 27분 · 1인 630엔</span></div></li>
+            <li><time>11:00</time><div>이누야마성, 성 아래 옛 거리 구경과 점심</div></li>
+            <li><time>15:00</time><div>나고야로 돌아오기<span class="move">🚆 약 27분 · 1인 630엔</span></div></li>
+            <li><time>16:00</time><div>돈키호테에서 쇼핑</div></li>
+            <li><time>18:30</time><div>요코초에서 저녁</div></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 5일차 -->
+      <div class="day">
+        <div class="day-label">5일차<small>귀국</small></div>
+        <div class="cell span-4">
+          <div class="cell-tag">네 안 모두 같음</div>
+          <ul class="tt">
+            <li><time>10:00</time><div>호텔 체크아웃, 나고야역으로</div></li>
+            <li><time>11:00</time><div>뮤스카이 타고 중부공항으로<span class="move">🚆 28분 · 1인 1,430엔</span></div></li>
+            <li><time>11:30</time><div>공항 도착, 탑승 수속과 공항 구경</div></li>
+            <li><time>14:00</time><div>출발</div></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="sources">
+      <h2>참고한 자료</h2>
+      <ul>
+        <li>특급 히다 시간표·요금: JR 2026년 10월 기준(<a href="https://jr-group.jp/hida-timetable/">시간표</a>, <a href="https://jr-group.jp/hida-ryokin">요금</a>). 지정석 요금은 성수기에 200~400엔 올라요.</li>
+        <li>게로~다카야마 요금: <a href="https://ekitan.com/transit/express/section/exm-114563/exs-114563002/sf-4132/st-4325">에키탄</a> 지정석 기준</li>
+        <li>뮤스카이: 운임 980엔 + 지정석권 450엔(<a href="https://www.meitetsu.co.jp/train/ticket_fare/mu/connection_ticket.html">메이테쓰</a>)</li>
+        <li>코인로커: <a href="https://www.nagoya-info.jp/useful/locker/">나고야 관광 공식 사이트</a></li>
+        <li>숙박비는 예약 사이트 가격을 보고 잡은 예상치예요. 날짜에 따라 많이 달라요.</li>
+        <li>원화는 1엔 = <span id="rate"></span>원으로 계산했어요.</li>
+      </ul>
+      <p class="note">시간과 요금은 출발 전에 꼭 다시 확인해 주세요.</p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
